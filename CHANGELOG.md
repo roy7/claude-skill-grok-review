@@ -2,6 +2,14 @@
 
 Notable changes to the grok-review plugin. Versions are pinned in `.claude-plugin/plugin.json`; installed users receive an update when that version bumps.
 
+## 0.4.0 — 2026-12-04
+
+You can now choose how hard Grok thinks.
+
+- **New: optional reasoning effort.** Add `effort=<level>` to the invocation (`/grok-review effort=high diff`) or just say "at high effort", and the skill passes `--reasoning-effort <level>` to Grok. Without it nothing changes: the flag is omitted and Grok uses your own `default_reasoning_effort` from `~/.grok/config.toml`. Effort is the biggest lever on review time, since the verdict loop's reasoning dominates the wall-clock: pick `low` or `medium` for a quick sanity check and `high` or `xhigh` for a lock-grade review. `grok-4.7` accepts `low`, `medium`, `high` and `xhigh`; an unsupported level makes Grok exit at once with the valid list, and the skill relays that list and asks instead of guessing.
+- **Escalation keeps the level.** Grok saves the effort with the session, so resume rounds run at the level of the first review without repeating the flag. Ask to change it for a round and the skill passes the new level, which overrides the saved one. Both behaviors were verified live on grok 1.0.70.
+- README: usage example and "verified against" caveat updated for `--reasoning-effort`; default model note now says Grok 4.7.
+
 ## 0.3.9 — 2026-10-16
 
 An explicit request for the kernel sandbox is no longer dropped silently.
