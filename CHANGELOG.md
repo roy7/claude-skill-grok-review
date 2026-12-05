@@ -2,6 +2,13 @@
 
 Notable changes to the grok-review plugin. Versions are pinned in `.claude-plugin/plugin.json`; installed users receive an update when that version bumps.
 
+## 0.4.2 — 2026-12-05
+
+Reviews should no longer sit idle after Grok has already answered.
+
+- **Skips Grok's automatic session-title call.** Every new Grok session starts a second model request that turns your brief into a short title, and headless runs sometimes waited on it before exiting: 10–22 s on several runs and 166 s once, after a 2.5 s answer. Grok has no setting to turn it off, so the skill now sets `GROK_SESSION_SUMMARY_MODEL` to a model that doesn't exist. The title call fails at once and Grok titles the session with the brief's first ten words instead (verified on grok 1.0.104 over 3 runs: answer to exit in 1.1–1.4 s). The brief is no longer sent to that extra request either. Found by reading the public grok-build source. Because the stall is intermittent, these runs can't prove it's gone, only that the title call no longer happens.
+- README "verified against" caveat lists the new variable, since it relies on undocumented behavior that could change.
+
 ## 0.4.1 — 2026-12-05
 
 Small accuracy fix to 0.4.0's effort notes. Behavior is unchanged.
